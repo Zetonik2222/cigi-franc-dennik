@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cigi&amp;Franc Denník</title>
+<meta name="theme-color" content="#3a1f0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cigi&amp;Franc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#3a1f0a;--mut:#8a6a4a;--a1:#FAC775;--a2:#EF9F27;--a3:#BA7517;--a4:#854F0B;--co:#D85A30;--line:#f0dcc0;--ok:#3B6D11}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(78px + env(safe-area-inset-bottom))}
+header{background:var(--ink);color:#FAEEDA;padding:14px 16px 16px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.3px}
+header .sub{font-size:13px;opacity:.8;margin-top:2px}
+main{padding:14px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.card h2 small{font-size:12px;color:var(--mut);font-weight:500}
+.big{font-size:44px;font-weight:900;line-height:1}
+.row{display:flex;gap:10px;align-items:center}
+.sp{justify-content:space-between}
+.mut{color:var(--mut);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.weeks{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;margin-top:10px}
+.wk{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--a2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--a4)}
+.wk.on{background:var(--a2);color:#fff;border-color:var(--a3)}
+.wk.jk{background:#fff;border-style:dashed;border-color:var(--co);color:var(--co)}
+.wk.now{outline:2px solid var(--ink);outline-offset:1px}
+.bar{height:12px;background:#f6e7d2;border-radius:8px;overflow:hidden;margin-top:8px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--a2),var(--co));border-radius:8px;transition:width .6s}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+input[type=text],input[type=datetime-local],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fffdf9;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--a2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none}
+.chip.sel{background:var(--a1);border-color:var(--a2);color:var(--a4)}
+.fries{display:flex;gap:6px}
+.fry{width:30px;height:54px;border-radius:8px 8px 4px 4px;border:2px solid var(--a3);background:#fff;cursor:pointer;transition:transform .15s}
+.fry.on{background:var(--a2)}
+.fry:active{transform:scale(.9)}
+button.btn{width:100%;font:inherit;font-size:17px;font-weight:800;padding:15px;border:none;border-radius:14px;background:var(--co);color:#fff;cursor:pointer;margin-top:16px}
+button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-weight:700;font-size:15px;padding:12px;margin-top:8px}
+button:active{transform:scale(.98)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.bd{border:2px dashed #e5cfb0;border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;color:var(--mut);font-weight:600}
+.bd .ic{font-size:28px;filter:grayscale(1);opacity:.35;display:block;margin-bottom:4px}
+.bd.got{border:2px solid var(--a2);background:#FAEEDA;color:var(--a4)}
+.bd.got .ic{filter:none;opacity:1}
+.bd .pr{font-size:11px;font-weight:500;margin-top:3px}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.bc{aspect-ratio:1;border:2px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;font-weight:700;padding:6px;cursor:pointer;background:#fff;position:relative}
+.bc.on{background:var(--a1);border-color:var(--a2);color:var(--a4)}
+.bc.on::after{content:"✕";position:absolute;font-size:64px;color:rgba(216,90,48,.18);font-weight:900}
+.item{border-bottom:1px solid var(--line);padding:11px 0}
+.item:last-child{border:none}
+.item .t{font-weight:700}
+.item .m{font-size:13px;color:var(--mut);margin-top:2px}
+.item .x{font-size:13px;margin-top:4px}
+.mini{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;color:var(--ink);cursor:pointer}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;background:none;border:none;font:inherit;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav button .i{font-size:22px;line-height:1}
+nav button.act{color:var(--co)}
+nav button.plus .i{background:var(--co);color:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-22px;border:4px solid var(--bg)}
+.view{display:none}.view.show{display:block}
+#toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-150%);background:var(--ink);color:#FAEEDA;padding:14px 18px;border-radius:16px;font-weight:700;z-index:20;transition:transform .35s;max-width:90vw;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+#toast.show{transform:translate(-50%,0)}
+.flame{display:inline-block;animation:fl 1.2s infinite alternate}
+@keyframes fl{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)}}
+.lvl{display:inline-block;background:var(--a1);color:var(--a4);font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+.err{color:#A32D2D;font-size:13px;margin-top:5px;display:none}
+.hint{background:#FAEEDA;border-radius:12px;padding:10px 12px;font-size:13px;color:var(--a4)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🍟 Cigi&amp;Franc Denník</h1>
+  <div class="sub" id="hsub">Moje výpravy do McDonald's</div>
+</header>
+
+<main>
+<!-- DOMOV -->
+<section class="view show" id="v-home">
+  <div class="card" id="welcome" style="display:none">
+    <h2>Vitaj, nový hráč!</h2>
+    <label for="pname">Ako ti máme hovoriť?</label>
+    <input type="text" id="pname" placeholder="Šimon" maxlength="30">
+    <button class="btn" onclick="saveName()">Začať hru</button>
+  </div>
+
+  <div class="card">
+    <h2>Streak <small>1 krúžok = 1 týždeň s návštevou</small></h2>
+    <div class="row sp">
+      <div class="row"><span class="big" id="streak">0</span><span class="flame" style="font-size:34px">🔥</span></div>
+      <div style="text-align:right" class="mut">Rekord: <b id="record">0</b><br><span id="joker"></span></div>
+    </div>
+    <div class="mut" id="weekstate" style="margin-top:6px"></div>
+    <div class="weeks" id="weeks"></div>
+    <div class="mut" style="margin-top:8px;font-size:12px">🛡️ = žolík. Jeden vynechaný týždeň za pol roka ti streak nezhodí.</div>
+  </div>
+
+  <div class="card">
+    <h2>Level <small id="xpinfo"></small></h2>
+    <div class="row sp"><span class="lvl" id="lvl">Nováčik</span><span class="mut" id="nextlvl"></span></div>
+    <div class="bar"><div id="xpbar" style="width:0"></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" style="text-align:center"><div class="big" id="s-visits" style="font-size:32px">0</div><div class="mut">výprav</div></div>
+    <div class="card" style="text-align:center"><div class="big" id="s-places" style="font-size:32px">0</div><div class="mut">pobočiek</div></div>
+  </div>
+
+  <div class="card" id="lastcard" style="display:none">
+    <h2>Posledná výprava</h2>
+    <div id="last"></div>
+  </div>
+</section>
+
+<!-- VÝPRAVA -->
+<section class="view" id="v-add">
+  <div class="card">
+    <h2 id="addtitle">Nová výprava <small>+10 XP</small></h2>
+    <label for="f-place">Kde</label>
+    <input type="text" id="f-place" list="places" placeholder="Žilina, Mirage">
+    <datalist id="places"></datalist>
+    <div class="err" id="e-place">Napíš, kde si bol.</div>
+
+    <label for="f-when">Kedy</label>
+    <input type="datetime-local" id="f-when">
+
+    <label>Ako</label>
+    <div class="chips" data-group="how">
+      <span class="chip" data-v="drive">🚗 McDrive</span>
+      <span class="chip" data-v="in">🪑 Vnútri</span>
+      <span class="chip" data-v="kiosk">📱 Kiosk</span>
+      <span class="chip" data-v="delivery">🛵 Rozvoz</span>
+    </div>
+
+    <label for="f-food">Môj úlovok</label>
+    <input type="text" id="f-food" placeholder="Big Mac, veľké hranolky, cola">
+
+    <label>Hranolkometer</label>
+    <div class="fries" id="fries"></div>
+
+    <label>Nálada po jedle</label>
+    <div class="chips" data-group="mood">
+      <span class="chip" data-v="raj">😍 Raj na zemi</span>
+      <span class="chip" data-v="pohoda">😌 V pohode</span>
+      <span class="chip" data-v="koma">🥴 Food kóma</span>
+      <span class="chip" data-v="preco">🤦 Prečo som to robil</span>
+    </div>
+
+    <label>Bonusy (+5 XP každý)</label>
+    <div class="chips" data-group="bonus" data-multi="1">
+      <span class="chip" data-v="new">✨ Nová vec z menu</span>
+      <span class="chip" data-v="friends">👯 S kamošmi</span>
+      <span class="chip" data-v="abroad">🌍 V zahraničí</span>
+    </div>
+    <div class="mut" style="margin-top:6px;font-size:12px">Nová pobočka sa zarátava sama.</div>
+
+    <label for="f-quote">Najlepšia hláška dňa</label>
+    <input type="text" id="f-quote" placeholder="„Ešte jedny hranolky a idem.“">
+
+    <button class="btn" onclick="saveVisit()" id="savebtn">Uložiť výpravu</button>
+    <button class="btn ghost" onclick="cancelEdit()" id="cancelbtn" style="display:none">Zrušiť úpravu</button>
+  </div>
+</section>
+
+<!-- ODZNAKY -->
+<section class="view" id="v-badges">
+  <div class="card">
+    <h2>Odznaky <small id="bcount"></small></h2>
+    <div class="badges" id="badges"></div>
+    <div class="mut" style="margin-top:10px;font-size:12px">Každý odznak = +20 XP.</div>
+  </div>
+</section>
+
+<!-- BINGO -->
+<section class="view" id="v-bingo">
+  <div class="card">
+    <h2>Bingo <small>celý riadok = +50 XP</small></h2>
+    <div class="bingo" id="bingo"></div>
+    <div class="mut" style="margin-top:10px" id="bingoinfo"></div>
+    <button class="btn ghost" onclick="newBingo()">Nová karta</button>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="view" id="v-hist">
+  <div class="card">
+    <h2>História <small id="hcount"></small></h2>
+    <div id="hist"></div>
+  </div>
+  <div class="card">
+    <h2>Nastavenia</h2>
+    <div class="hint" id="installhint"></div>
+    <button class="btn ghost" onclick="exportData()">💾 Zálohovať údaje</button>
+    <button class="btn ghost" onclick="document.getElementById('imp').click()">📂 Obnoviť zo zálohy</button>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importData(this)">
+    <button class="btn ghost" onclick="renamePlayer()">✏️ Zmeniť meno hráča</button>
+    <button class="btn ghost" onclick="updateApp()">🔄 Aktualizovať appku</button>
+    <div class="mut" style="margin-top:10px;font-size:12px;text-align:center" id="ver"></div>
+  </div>
+</section>
+</main>
+
+<nav>
+  <button data-v="home" class="act" onclick="go('home')"><span class="i">🏠</span>Domov</button>
+  <button data-v="badges" onclick="go('badges')"><span class="i">🏅</span>Odznaky</button>
+  <button data-v="add" class="plus" onclick="go('add')"><span class="i">+</span>Výprava</button>
+  <button data-v="bingo" onclick="go('bingo')"><span class="i">🎯</span>Bingo</button>
+  <button data-v="hist" onclick="go('hist')"><span class="i">📜</span>História</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+const VERSION='1.0.0';
+const KEY='hranolky-v1';
+const LEVELS=[[0,'Nováčik'],[100,'Pravidelný hosť'],[250,'Hranolkový majster'],[500,'Legenda McDrive'],[1000,'Hranolkový boh']];
+const MOODS={raj:'😍 Raj na zemi',pohoda:'😌 V pohode',koma:'🥴 Food kóma',preco:'🤦 Prečo som to robil'};
+const HOW={drive:'🚗 McDrive',in:'🪑 Vnútri',kiosk:'📱 Kiosk',delivery:'🛵 Rozvoz'};
+const BINGO_POOL=['Sezónna novinka','Dva dezerty naraz','Hračka z menu','Zabudli omáčku','Jedlo v aute','Pobočka pri diaľnici','Raňajky','Najväčší nápoj','Platí kamoš','Zmrzlinový stroj funguje','Návšteva po polnoci','Jedlo zjedené do 5 minút','Hranolky na dne tašky','Nový rekord vo fronte','Objednávka cez kiosk','Niekto ti ukradol hranolku','Úplne iná objednávka, než si chcel','Ketchup na tričku'];
+
+let S=load();
+let form={how:null,mood:null,bonus:[],fries:0};
+let editId=null;
+
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.visits)return d}catch(e){}return{name:'',visits:[],bingo:null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Nepodarilo sa uložiť 😬')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(s){return String(s||'').trim().toLowerCase()}
+
+/* ---------- týždne a streak ---------- */
+function weekIdx(d){const t=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());return Math.floor((t-Date.UTC(1970,0,5))/604800000)}
+function streakInfo(){
+  const ws=new Set(S.visits.map(v=>weekIdx(new Date(v.when))));
+  const cur=weekIdx(new Date());
+  const res={streak:0,record:0,jokers:new Set(),cur,ws,thisWeek:ws.has(cur),jokerReady:true};
+  if(!ws.size)return res;
+  const first=Math.min(...ws);let s=0,rec=0,lastJ=null;
+  for(let w=first;w<=cur;w++){
+    if(ws.has(w)){s++}
+    else if(w===cur){}
+    else if(s>0&&(lastJ===null||w-lastJ>=26)){lastJ=w;res.jokers.add(w)}
+    else s=0;
+    rec=Math.max(rec,s);
+  }
+  res.streak=s;res.record=rec;res.jokerReady=lastJ===null||cur-lastJ>=26;res.lastJ=lastJ;
+  return res;
+}
+
+/* ---------- odznaky ---------- */
+function hm(v){const d=new Date(v.when);return d.getHours()*60+d.getMinutes()}
+function placesCount(){return new Set(S.visits.map(v=>norm(v.place))).size}
+function badgeDefs(si){
+  const V=S.visits;const cnt=f=>V.filter(f).length;
+  return [
+    {ic:'🍟',n:'Prvá výprava',have:V.length,need:1},
+    {ic:'🌅',n:'Ranné vtáča',have:cnt(v=>hm(v)<630),need:1,d:'pred 10:30'},
+    {ic:'🦉',n:'Nočná sova',have:cnt(v=>hm(v)>=1320||hm(v)<240),need:1,d:'po 22:00'},
+    {ic:'🚗',n:'Kráľ McDrive',have:cnt(v=>v.how==='drive'),need:10},
+    {ic:'📍',n:'Turista',have:placesCount(),need:5,d:'pobočiek'},
+    {ic:'🌍',n:'Svetobežník',have:cnt(v=>(v.bonus||[]).includes('abroad')),need:1},
+    {ic:'🔥',n:'Streak 10',have:si.record,need:10,d:'týždňov'},
+    {ic:'🏆',n:'Streak 26',have:si.record,need:26,d:'týždňov'},
+    {ic:'✨',n:'Ochutnávač',have:cnt(v=>(v.bonus||[]).includes('new')),need:10,d:'nových vecí'},
+    {ic:'👯',n:'Partička',have:cnt(v=>(v.bonus||[]).includes('friends')),need:5},
+    {ic:'🥴',n:'Food kóma',have:cnt(v=>v.mood==='koma'),need:3},
+    {ic:'💯',n:'Dokonalé hranolky',have:cnt(v=>v.fries===5),need:5},
+    {ic:'🎯',n:'Bingo!',have:bingoLines(),need:1},
+    {ic:'🗓️',n:'Stálica',have:V.length,need:25,d:'výprav'},
+    {ic:'👑',n:'Legenda',have:V.length,need:100,d:'výprav'},
+  ].map(b=>({...b,got:b.have>=b.need}));
+}
+
+/* ---------- XP ---------- */
+function visitXP(v,idx){
+  let x=10+5*((v.bonus||[]).length);
+  if(v.newPlace)x+=5;
+  return x;
+}
+function markNewPlaces(){
+  const seen=new Set();
+  [...S.visits].sort((a,b)=>new Date(a.when)-new Date(b.when)).forEach(v=>{const k=norm(v.place);v.newPlace=!seen.has(k);seen.add(k)});
+}
+function totalXP(si){
+  si=si||streakInfo();
+  const vx=S.visits.reduce((a,v)=>a+visitXP(v),0);
+  const bx=bingoLines()*50;
+  const badges=badgeDefs(si).filter(b=>b.got).length*20;
+  return vx+bx+badges;
+}
+function levelOf(xp){let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});return i}
+
+/* ---------- bingo ---------- */
+function newBingo(force){
+  if(force!==true&&S.bingo&&S.bingo.marks.some(Boolean)&&!confirm('Začať novú kartu? Body za hotové riadky z tejto karty ostanú.'))return;
+  if(S.bingo){S.bingoDone=(S.bingoDone||0)+bingoLinesOf(S.bingo)}
+  const pool=[...BINGO_POOL].sort(()=>Math.random()-.5).slice(0,9);
+  S.bingo={cells:pool,marks:Array(9).fill(false)};save();render();
+}
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function bingoLinesOf(b){return b?LINES.filter(l=>l.every(i=>b.marks[i])).length:0}
+function bingoLines(){return (S.bingoDone||0)+bingoLinesOf(S.bingo)}
+function toggleBingo(i){
+  const before=bingoLinesOf(S.bingo);
+  S.bingo.marks[i]=!S.bingo.marks[i];save();
+  const after=bingoLinesOf(S.bingo);
+  if(after>before)toast('🎯 BINGO! +50 XP');
+  render();
+}
+
+/* ---------- formulár ---------- */
+function setupForm(){
+  document.querySelectorAll('.chips').forEach(g=>{
+    g.addEventListener('click',e=>{
+      const c=e.target.closest('.chip');if(!c)return;
+      const grp=g.dataset.group,v=c.dataset.v;
+      if(g.dataset.multi){const a=form[grp];const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)}
+      else form[grp]=form[grp]===v?null:v;
+      paintForm();
+    });
+  });
+  const fr=document.getElementById('fries');
+  for(let i=1;i<=5;i++){const b=document.createElement('div');b.className='fry';b.title=i+'/5';b.onclick=()=>{form.fries=form.fries===i?0:i;paintForm()};fr.appendChild(b)}
+  document.getElementById('f-place').addEventListener('input',()=>document.getElementById('e-place').style.display='none');
+}
+function paintForm(){
+  document.querySelectorAll('.chips').forEach(g=>{
+    const grp=g.dataset.group;
+    g.querySelectorAll('.chip').forEach(c=>{
+      const on=g.dataset.multi?form[grp].includes(c.dataset.v):form[grp]===c.dataset.v;
+      c.classList.toggle('sel',on);
+    });
+  });
+  document.querySelectorAll('.fry').forEach((b,i)=>b.classList.toggle('on',i<form.fries));
+}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function resetForm(){
+  form={how:null,mood:null,bonus:[],fries:0};editId=null;
+  ['f-place','f-food','f-quote'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-when').value=nowLocal();
+  document.getElementById('addtitle').innerHTML='Nová výprava <small>+10 XP</small>';
+  document.getElementById('savebtn').textContent='Uložiť výpravu';
+  document.getElementById('cancelbtn').style.display='none';
+  paintForm();
+}
+function editVisit(id){
+  const v=S.visits.find(x=>x.id===id);if(!v)return;
+  editId=id;form={how:v.how||null,mood:v.mood||null,bonus:[...(v.bonus||[])],fries:v.fries||0};
+  document.getElementById('f-place').value=v.place;
+  document.getElementById('f-food').value=v.food||'';
+  document.getElementById('f-quote').value=v.quote||'';
+  const d=new Date(v.when);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+  document.getElementById('f-when').value=d.toISOString().slice(0,16);
+  document.getElementById('addtitle').innerHTML='Upraviť výpravu';
+  document.getElementById('savebtn').textContent='Uložiť zmeny';
+  document.getElementById('cancelbtn').style.display='block';
+  paintForm();go('add',true);
+}
+function cancelEdit(){resetForm();go('hist')}
+function saveVisit(){
+  const place=document.getElementById('f-place').value.trim();
+  if(!place){document.getElementById('e-place').style.display='block';document.getElementById('f-place').focus();return}
+  const whenStr=document.getElementById('f-when').value;
+  const when=whenStr?new Date(whenStr).toISOString():new Date().toISOString();
+  const si0=streakInfo(),xp0=totalXP(si0),lv0=levelOf(xp0),b0=new Set(badgeDefs(si0).filter(b=>b.got).map(b=>b.n));
+  const data={place,when,how:form.how,mood:form.mood,bonus:[...form.bonus],fries:form.fries,
+    food:document.getElementById('f-food').value.trim(),quote:document.getElementById('f-quote').value.trim()};
+  if(editId){Object.assign(S.visits.find(x=>x.id===editId),data)}
+  else S.visits.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...data});
+  markNewPlaces();save();
+  const si1=streakInfo(),xp1=totalXP(si1),lv1=levelOf(xp1);
+  const nb=badgeDefs(si1).filter(b=>b.got&&!b0.has(b.n));
+  let msg=editId?'Uložené ✔️':`+${xp1-xp0} XP 🍟`;
+  if(!editId&&si1.streak>si0.streak)msg+=` · streak ${si1.streak} 🔥`;
+  if(nb.length)msg+=`<br>Nový odznak: ${nb.map(b=>b.ic+' '+b.n).join(', ')}`;
+  if(lv1>lv0)msg+=`<br>⬆️ LEVEL UP: ${LEVELS[lv1][1]}!`;
+  const wasEdit=!!editId;
+  resetForm();render();go(wasEdit?'hist':'home');toast(msg,lv1>lv0||nb.length?3800:2400);
+}
+function delVisit(id){
+  if(!confirm('Naozaj zmazať túto výpravu?'))return;
+  S.visits=S.visits.filter(v=>v.id!==id);markNewPlaces();save();render();
+}
+
+/* ---------- render ---------- */
+function fmtDate(iso){const d=new Date(iso);return d.toLocaleDateString('sk-SK',{day:'numeric',month:'numeric',year:'numeric'})+' '+d.toLocaleTimeString('sk-SK',{hour:'2-digit',minute:'2-digit'})}
+function friesTxt(n){return n?'🍟'.repeat(n)+'<span style="opacity:.25">'+'🍟'.repeat(5-n)+'</span>':''}
+function visitHTML(v,actions){
+  const tags=[v.how&&HOW[v.how],v.mood&&MOODS[v.mood],v.newPlace&&'📍 nová pobočka',...(v.bonus||[]).map(b=>({new:'✨ novinka',friends:'👯 s kamošmi',abroad:'🌍 zahraničie'}[b]))].filter(Boolean);
+  return `<div class="item"><div class="row sp"><span class="t">${esc(v.place)}</span><span class="mut">+${visitXP(v)} XP</span></div>
+  <div class="m">${fmtDate(v.when)}${v.food?' · '+esc(v.food):''}</div>
+  ${v.fries?`<div class="x">${friesTxt(v.fries)}</div>`:''}
+  ${tags.length?`<div class="m">${tags.join(' · ')}</div>`:''}
+  ${v.quote?`<div class="x"><i>„${esc(v.quote.replace(/^[„"]|[“"]$/g,''))}“</i></div>`:''}
+  ${actions?`<div class="row" style="margin-top:7px"><button class="mini" onclick="editVisit('${v.id}')">Upraviť</button><button class="mini" onclick="delVisit('${v.id}')">Zmazať</button></div>`:''}</div>`;
+}
+function render(){
+  const si=streakInfo();
+  document.getElementById('welcome').style.display=S.name?'none':'block';
+  document.getElementById('hsub').textContent=S.name?`Hráč: ${S.name}`:'Moje výpravy do McDonald\'s';
+  document.getElementById('streak').textContent=si.streak;
+  document.getElementById('record').textContent=si.record;
+  document.getElementById('joker').textContent=si.jokerReady?'🛡️ žolík pripravený':`🛡️ žolík o ${26-(si.cur-si.lastJ)} týž.`;
+  document.getElementById('weekstate').textContent=!S.visits.length?'Prvá výprava odštartuje streak.':si.thisWeek?'Tento týždeň máš splnený ✔️':si.streak?'Tento týždeň ešte chýba výprava, inak streak padne!':'Streak je na nule. Čas na výpravu!';
+  const wk=document.getElementById('weeks');let h='';
+  for(let w=si.cur-25;w<=si.cur;w++){
+    const cls=si.ws.has(w)?'on':si.jokers.has(w)?'jk':'';
+    h+=`<div class="wk ${cls} ${w===si.cur?'now':''}">${si.jokers.has(w)?'🛡️':''}</div>`;
+  }
+  wk.innerHTML=h;
+  const xp=totalXP(si),li=levelOf(xp),nxt=LEVELS[li+1];
+  document.getElementById('lvl').textContent=LEVELS[li][1];
+  document.getElementById('xpinfo').textContent=xp+' XP';
+  document.getElementById('nextlvl').textContent=nxt?`ešte ${nxt[0]-xp} XP do: ${nxt[1]}`:'Max level!';
+  document.getElementById('xpbar').style.width=(nxt?Math.round((xp-LEVELS[li][0])/(nxt[0]-LEVELS[li][0])*100):100)+'%';
+  document.getElementById('s-visits').textContent=S.visits.length;
+  document.getElementById('s-places').textContent=placesCount();
+  const sorted=[...S.visits].sort((a,b)=>new Date(b.when)-new Date(a.when));
+  document.getElementById('lastcard').style.display=sorted.length?'block':'none';
+  if(sorted.length)document.getElementById('last').innerHTML=visitHTML(sorted[0]);
+  document.getElementById('places').innerHTML=[...new Set(S.visits.map(v=>v.place.trim()))].map(p=>`<option value="${esc(p)}">`).join('');
+  const bd=badgeDefs(si);
+  document.getElementById('bcount').textContent=`${bd.filter(b=>b.got).length}/${bd.length}`;
+  document.getElementById('badges').innerHTML=bd.map(b=>`<div class="bd ${b.got?'got':''}"><span class="ic">${b.ic}</span>${b.n}<div class="pr">${b.got?'získaný':Math.min(b.have,b.need)+'/'+b.need+(b.d?' '+b.d:'')}</div></div>`).join('');
+  if(!S.bingo){newBingo(true);return}
+  document.getElementById('bingo').innerHTML=S.bingo.cells.map((c,i)=>`<div class="bc ${S.bingo.marks[i]?'on':''}" onclick="toggleBingo(${i})"><span style="position:relative;z-index:1">${esc(c)}</span></div>`).join('');
+  document.getElementById('bingoinfo').textContent=`Hotové riadky na tejto karte: ${bingoLinesOf(S.bingo)} · celkovo: ${bingoLines()}`;
+  document.getElementById('hcount').textContent=S.visits.length+' výprav';
+  document.getElementById('hist').innerHTML=sorted.length?sorted.map(v=>visitHTML(v,true)).join(''):'<div class="mut">Zatiaľ prázdne. Klikni na + a zapíš prvú výpravu.</div>';
+  document.getElementById('ver').textContent='Verzia '+VERSION;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  document.getElementById('installhint').innerHTML=standalone?'Appka beží z plochy ✔️ Údaje sú uložené v tomto mobile, tak si občas sprav zálohu.':ios?'Na plochu: v Safari ťukni na Zdieľať a potom Pridať na plochu.':'Na plochu: v Chrome otvor menu ⋮ a daj Pridať na plochu / Inštalovať.';
+}
+function go(v,keep){
+  if(v==='add'&&!keep&&!editId)resetForm();
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('show',s.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('act',b.dataset.v===v));
+  scrollTo(0,0);
+}
+let tt;function toast(m,ms=2400){const t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),ms)}
+
+function saveName(){const n=document.getElementById('pname').value.trim();if(!n){document.getElementById('pname').focus();return}S.name=n;save();render();toast('Hra začína! Zapíš prvú výpravu 🍟')}
+function renamePlayer(){const n=prompt('Meno hráča',S.name||'');if(n!==null&&n.trim()){S.name=n.trim();save();render()}}
+
+/* ---------- záloha ---------- */
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='hranolky-zaloha-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();toast('Záloha stiahnutá 💾');
+}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.visits))throw 0;
+    if(!confirm(`Obnoviť zálohu s ${d.visits.length} výpravami? Súčasné údaje sa prepíšu.`))return;
+    S=d;markNewPlaces();save();render();toast('Obnovené ✔️')}catch(e){toast('Toto nie je platná záloha 😬')}inp.value=''};
+  r.readAsText(f);
+}
+
+/* ---------- aktualizácia ---------- */
+async function updateApp(){
+  toast('Aktualizujem…');
+  try{
+    if('serviceWorker'in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.update()}
+    if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+  }catch(e){}
+  setTimeout(()=>location.reload(),600);
+}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+markNewPlaces();setupForm();resetForm();render();
+</script>
+</body>
+</html>
